@@ -1,0 +1,52 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* 3-5 color scheme: neutrals + primary + accent */
+  --background: 255 255 255; /* white */
+  --foreground: 17 24 39; /* gray-900 */
+  --primary: 8 145 178; /* cyan-600 */
+  --accent: 16 185 129; /* emerald-500 */
+  --muted: 243 244 246; /* gray-100 */
+  --border: 229 231 235; /* gray-200 */
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: 17 24 39; /* gray-900 */
+    --foreground: 243 244 246; /* gray-100 */
+    --primary: 8 145 178; /* cyan-600 */
+    --accent: 16 185 129; /* emerald-500 */
+    --muted: 31 41 55; /* gray-800 */
+    --border: 55 65 81; /* gray-700 */
+  }
+}
+
+/* Base typography */
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+  body {
+    @apply font-sans antialiased;
+  }
+}
+
+/* Simple utility */
+@layer components {
+  .container-px {
+    @apply px-4 sm:px-6 lg:px-8;
+  }
+  .card {
+    @apply rounded-xl border border-border bg-background;
+  }
+  .btn {
+    @apply inline-flex items-center justify-center rounded-md bg-primary px-4 py-2 text-white hover:opacity-90 transition;
+  }
+  .btn-outline {
+    @apply inline-flex items-center justify-center rounded-md border border-border bg-background px-4 py-2 text-foreground hover:bg-muted transition;
+  }
+}
